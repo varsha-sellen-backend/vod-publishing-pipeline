@@ -1,0 +1,17 @@
+# Local dependencies. Create the AWS resources with Terraform afterwards, see README.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: vod
+      POSTGRES_USER: vod
+      POSTGRES_PASSWORD: vod
+    ports:
+      - "5432:5432"
+
+  localstack:
+    image: localstack/localstack:3.8.1
+    environment:
+      SERVICES: sqs,sns,dynamodb
+    ports:
+      - "4566:4566"
