@@ -1,0 +1,7 @@
+# Local run against docker compose (PostgreSQL + LocalStack). Resources are created by Terraform, see README.
+vod:
+  aws:
+    region: eu-west-1
+    endpoint: http://localhost:4566
+    access-key: test
+    secret-key: test
