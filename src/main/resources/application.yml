@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: vod-publishing-pipeline
+  datasource:
+    url: jdbc:postgresql://localhost:5432/vod
+    username: vod
+    password: vod
+  mvc:
+    problemdetails:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+
+vod:
+  aws:
+    region: eu-west-1
+    # endpoint is only set for LocalStack; real AWS uses the default endpoint and credential chain
+  resources:
+    processing-queue: vod-processing
+    processing-dlq: vod-processing-dlq
+    catalog-queue: vod-catalog
+    catalog-dlq: vod-catalog-dlq
+    asset-published-topic: vod-asset-published
+    catalog-table: vod-catalog
+  worker:
+    enabled: true
+    wait-time-seconds: 10
+    max-messages: 5
+    max-attempts: 3
+    backoff: 5s,20s
